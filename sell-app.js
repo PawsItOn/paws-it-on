@@ -70,6 +70,7 @@ function syncPhotoInput() {
   photosInput.files = transfer.files;
 }
 photosInput?.addEventListener('change', () => {
+  if (document.getElementById('listing-success').hidden === false) return;
   const status = document.getElementById('listing-status');
   const files = [...photosInput.files];
   if (files.length > MAX_PHOTOS) {
@@ -246,14 +247,20 @@ document.getElementById('publish-listing')?.addEventListener('click', async () =
       imageUrls,
       imagePaths
     });
-    status.innerHTML = 'Listing and photos published! <a href="shop.html#listings">View it in the Shop →</a>';
+    const success = document.getElementById('listing-success');
+    document.getElementById('published-listing-link').href = 'listing.html?id=' + encodeURIComponent(listingRef.id);
+    document.getElementById('listing-form').style.display = 'none';
+    success.hidden = false;
+    success.style.display = 'block';
+    document.getElementById('listing-success-heading').focus({preventScroll:true});
+    success.scrollIntoView({behavior:'smooth',block:'start'});
     photosInput.value = '';
     selectedPhotoFiles = [];
     renderPhotoPreviews();
   } catch (e) {
     console.error(e);
     status.textContent = `Photo/listing upload failed: ${friendlyStorageError(e)}`;
-  } finally { publishButton.disabled = false; }
+  } finally { publishButton.disabled = !document.getElementById('listing-success').hidden; }
 });
 
 function friendlyStorageError(e) {
