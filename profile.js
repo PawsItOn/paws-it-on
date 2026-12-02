@@ -3,7 +3,7 @@ import {createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut,onAuth
 import {collection,query,where,getDocs,getDoc,doc,setDoc,deleteDoc,serverTimestamp} from 'https://www.gstatic.com/firebasejs/12.17.1/firebase-firestore.js';
 const $=id=>document.getElementById(id),login=$('login-card'),profile=$('profile-card'),form=$('auth-form'),intro=$('account-intro'),status=$('auth-status'),pstatus=$('profile-status'),view=$('profile-view'),editor=$('profile-editor');
 let currentProfile={displayName:'',bio:'',pets:{}};
-const AGREEMENT='2026-11-v1';let registering=false;
+const AGREEMENT='2026-12-v2';let registering=false;
 function mode(register){$('login-form').hidden=register;$('register-form').hidden=!register;status.textContent='';}
 $('show-login').onclick=()=>mode(false);$('show-register').onclick=()=>mode(true);
 if(new URLSearchParams(location.search).get('mode')==='register')mode(true);
