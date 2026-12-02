@@ -198,7 +198,7 @@ document.getElementById('publish-listing')?.addEventListener('click', async () =
   try {
     status.textContent = 'Checking member agreement…';
     const member = await getDoc(doc(db,'profiles',currentUser.uid));
-    if(member.data()?.agreementVersion !== '2026-11-v1'){status.innerHTML='Please <a href="account.html">accept the one-time member agreement</a> before publishing.';return;}
+    if(member.data()?.agreementVersion !== '2026-12-v2'){status.innerHTML='Please <a href="account.html">accept the one-time member agreement</a> before publishing.';return;}
     status.textContent = 'Preparing photos…';
     const files = await prepareListingPhotos(selectedFiles);
     const listingRef = doc(collection(db, 'listings'));
